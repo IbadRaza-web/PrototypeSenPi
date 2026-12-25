@@ -1,0 +1,861 @@
+.game-shell {
+  position: relative;
+  min-height: 720px;
+  height: 100svh;
+  overflow: hidden;
+  color: #f8f0d6;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(39, 57, 112, 0.42), transparent 39%),
+    radial-gradient(ellipse at 17% 68%, rgba(61, 38, 105, 0.24), transparent 31%),
+    linear-gradient(180deg, #090e26 0%, #10183a 56%, #141936 100%);
+}
+
+.game-shell::before,
+.game-shell::after {
+  position: absolute;
+  z-index: 8;
+  pointer-events: none;
+  content: '';
+}
+
+.game-shell::before {
+  inset: 0;
+  opacity: 0.12;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 3px,
+    rgba(180, 200, 255, 0.17) 4px
+  );
+}
+
+.game-shell::after {
+  inset: 18px;
+  border: 1px solid rgba(164, 183, 240, 0.2);
+  box-shadow:
+    inset 0 0 0 5px rgba(7, 11, 31, 0.22),
+    0 0 35px rgba(7, 11, 31, 0.3);
+}
+
+.space-glow {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 51% 100%, rgba(80, 115, 181, 0.33), transparent 47%),
+    radial-gradient(ellipse at 82% 48%, rgba(89, 54, 134, 0.2), transparent 25%);
+  animation: nebula-drift 22s ease-in-out infinite alternate;
+}
+
+.starfield {
+  position: absolute;
+  z-index: -1;
+  inset: 3% 3% 23%;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  top: var(--star-top);
+  left: var(--star-left);
+  width: 3px;
+  height: 3px;
+  background: #d8e8ff;
+  box-shadow: 0 0 7px rgba(183, 213, 255, 0.75);
+  animation: twinkle 3.8s steps(2, end) var(--twinkle-delay) infinite;
+}
+
+.star-medium {
+  width: 4px;
+  height: 4px;
+  background: #ffe6a4;
+}
+
+.star-large {
+  width: 5px;
+  height: 5px;
+  background: #c7b9ff;
+  box-shadow:
+    0 0 0 3px rgba(199, 185, 255, 0.08),
+    0 0 10px rgba(199, 185, 255, 0.8);
+}
+
+.planet {
+  position: absolute;
+  z-index: -1;
+  top: 9%;
+  right: 8%;
+  width: clamp(140px, 20vw, 258px);
+  aspect-ratio: 1;
+  border: 9px solid #4b4b8e;
+  border-radius: 50%;
+  background:
+    linear-gradient(90deg, transparent 49%, rgba(255, 188, 162, 0.18) 50%),
+    repeating-linear-gradient(
+      0deg,
+      #d78b91 0 13px,
+      #e9ac9e 13px 21px,
+      #bc718b 21px 31px,
+      #e4a08c 31px 41px
+    );
+  box-shadow:
+    inset -28px -14px 0 rgba(47, 50, 103, 0.62),
+    inset 12px 10px 0 rgba(255, 224, 187, 0.25),
+    0 0 0 3px #1c234c,
+    0 0 60px rgba(230, 139, 168, 0.18);
+  opacity: 0.78;
+  animation: planet-float 18s ease-in-out infinite alternate;
+}
+
+.planet::before,
+.planet::after {
+  position: absolute;
+  left: 15%;
+  width: 32%;
+  height: 7%;
+  background: rgba(106, 72, 126, 0.32);
+  content: '';
+}
+
+.planet::before {
+  top: 33%;
+}
+
+.planet::after {
+  top: 61%;
+  left: 51%;
+  width: 21%;
+}
+
+.planet-ring {
+  position: absolute;
+  z-index: -1;
+  top: 43%;
+  left: -25%;
+  width: 150%;
+  height: 24%;
+  transform: rotate(-17deg);
+  border: 6px solid #f2cb9d;
+  border-right-color: rgba(242, 203, 157, 0.2);
+  border-left-color: rgba(242, 203, 157, 0.48);
+  border-radius: 50%;
+  opacity: 0.75;
+}
+
+.planet-crater {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  background: rgba(119, 67, 113, 0.31);
+}
+
+.crater-one {
+  top: 26%;
+  left: 29%;
+  width: 17%;
+  height: 9%;
+}
+
+.crater-two {
+  top: 55%;
+  left: 57%;
+  width: 20%;
+  height: 7%;
+}
+
+.crater-three {
+  top: 72%;
+  left: 27%;
+  width: 11%;
+  height: 6%;
+}
+
+.distant-moon {
+  position: absolute;
+  z-index: -1;
+  top: 26%;
+  left: 13%;
+  width: 22px;
+  height: 22px;
+  background: #aab9e8;
+  box-shadow:
+    8px 0 #aab9e8,
+    0 8px #aab9e8,
+    8px 8px #d1dcf5,
+    16px 8px #aab9e8,
+    8px 16px #aab9e8,
+    0 0 18px rgba(192, 211, 255, 0.35);
+  opacity: 0.68;
+}
+
+.screen-frame {
+  position: absolute;
+  z-index: 7;
+  inset: 27px;
+  pointer-events: none;
+  border: 1px solid rgba(154, 173, 229, 0.11);
+}
+
+.top-bar,
+.bottom-bar {
+  position: absolute;
+  z-index: 9;
+  right: 6.3%;
+  left: 6.3%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #9eaccf;
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.top-bar {
+  top: 39px;
+}
+
+.mini-mark,
+.signal,
+.build-label,
+.coin-prompt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mini-mark-icon {
+  color: #ffce7b;
+  font-size: 15px;
+}
+
+.signal {
+  color: #8fe3c6;
+}
+
+.signal-dot,
+.build-square {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #8fe3c6;
+  box-shadow: 0 0 9px rgba(143, 227, 198, 0.8);
+}
+
+.title-scene {
+  position: absolute;
+  z-index: 3;
+  top: 13.5%;
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.title-content {
+  width: min(100%, 760px);
+  animation: title-arrive 1s steps(12, end) both;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin: 0 0 8px;
+  color: #a9b4d7;
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+}
+
+.eyebrow-line {
+  width: 26px;
+  height: 1px;
+  background: #6b769f;
+}
+
+.game-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-family: 'Courier New', monospace;
+  font-weight: 900;
+  line-height: 0.83;
+  letter-spacing: -0.105em;
+  filter: drop-shadow(0 5px 0 #394078) drop-shadow(0 9px 0 #131a3d);
+}
+
+.title-universe,
+.title-earth {
+  background: linear-gradient(180deg, #fff9e6 0%, #ffe5ab 48%, #f6b77f 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.title-universe {
+  font-size: clamp(56px, 9.8vw, 116px);
+}
+
+.title-earth {
+  font-size: clamp(67px, 11.5vw, 136px);
+}
+
+.title-versus {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin: 7px 0 8px;
+  color: #a9b7ef;
+  font-size: clamp(15px, 2vw, 21px);
+  letter-spacing: 0.34em;
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(146, 170, 255, 0.55);
+}
+
+.versus-line {
+  width: clamp(40px, 8vw, 90px);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #7788cb);
+}
+
+.versus-line:last-child {
+  transform: scaleX(-1);
+}
+
+.subtitle-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin: 20px 0 0;
+}
+
+.subtitle {
+  margin: 0;
+  color: #a8e9e1;
+  font-family: 'Courier New', monospace;
+  font-size: clamp(11px, 1.55vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-shadow: 0 0 13px rgba(103, 224, 209, 0.35);
+}
+
+.subtitle-star {
+  color: #f8cf89;
+  font-size: 11px;
+}
+
+.intro-copy {
+  margin: 16px 0 19px;
+  color: #b1bbda;
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+}
+
+.start-button {
+  position: relative;
+  display: inline-flex;
+  min-width: 192px;
+  min-height: 47px;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  padding: 0 20px;
+  border: 0;
+  outline: 1px solid #f7d697;
+  outline-offset: -5px;
+  background: #e5a85f;
+  box-shadow:
+    0 5px 0 #a35e56,
+    0 8px 0 #533d65,
+    0 0 25px rgba(241, 177, 114, 0.25);
+  color: #282541;
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  transition:
+    transform 120ms steps(3, end),
+    background-color 120ms steps(3, end),
+    box-shadow 120ms steps(3, end);
+}
+
+.start-button:hover {
+  transform: translateY(-3px);
+  background: #ffd18a;
+  box-shadow:
+    0 8px 0 #a35e56,
+    0 11px 0 #533d65,
+    0 0 30px rgba(255, 198, 128, 0.42);
+}
+
+.start-button:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 2px 0 #a35e56,
+    0 4px 0 #533d65;
+}
+
+.start-button:focus-visible {
+  outline: 2px solid #fff2ce;
+  outline-offset: 5px;
+}
+
+.button-caret {
+  color: #fff1c7;
+  font-size: 10px;
+  text-shadow: 1px 1px #a35e56;
+}
+
+.button-caret-right {
+  opacity: 0.62;
+}
+
+.start-note {
+  min-height: 14px;
+  margin: 17px 0 0;
+  color: #8995ba;
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  animation: note-blink 1.2s steps(2, end) infinite;
+}
+
+.start-note.is-visible {
+  color: #a8e9e1;
+  animation: none;
+}
+
+.orbit-dash {
+  position: absolute;
+  z-index: -1;
+  width: 36vw;
+  height: 14vw;
+  border: 1px dashed rgba(151, 167, 229, 0.14);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-dash-one {
+  top: 29%;
+  left: -12%;
+  transform: rotate(-22deg);
+}
+
+.orbit-dash-two {
+  top: 38%;
+  right: -14%;
+  transform: rotate(19deg);
+}
+
+.character-stage {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 8.4%;
+  left: 0;
+  display: flex;
+  height: 25%;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.stage-horizon {
+  position: absolute;
+  z-index: -1;
+  right: 9%;
+  bottom: 15px;
+  left: 9%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(119, 173, 229, 0.68) 16%,
+    rgba(182, 200, 241, 0.68) 50%,
+    rgba(119, 173, 229, 0.68) 84%,
+    transparent
+  );
+  box-shadow: 0 0 18px rgba(111, 164, 226, 0.48);
+}
+
+.stage-horizon::before {
+  position: absolute;
+  right: 4%;
+  bottom: -24px;
+  left: 4%;
+  height: 23px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 29px,
+    rgba(113, 157, 218, 0.15) 30px,
+    transparent 31px
+  );
+  content: '';
+}
+
+.stage-lights {
+  position: absolute;
+  right: 18%;
+  bottom: 0;
+  left: 18%;
+  height: 64%;
+  background: linear-gradient(0deg, rgba(66, 94, 156, 0.2), transparent);
+  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+}
+
+.character-row {
+  display: flex;
+  width: min(760px, 88%);
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.character {
+  display: flex;
+  width: 20%;
+  flex-direction: column;
+  align-items: center;
+  animation: character-idle 3.3s steps(4, end) var(--idle-delay) infinite;
+}
+
+.character:nth-child(2),
+.character:nth-child(3) {
+  width: 22%;
+}
+
+.character-sprite {
+  width: clamp(86px, 11vw, 132px);
+  filter: drop-shadow(0 8px 0 rgba(11, 15, 43, 0.52));
+}
+
+.pixel-sprite {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  image-rendering: pixelated;
+}
+
+.character-label {
+  margin-top: 6px;
+  color: #aab7da;
+  font-family: 'Courier New', monospace;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  opacity: 0.8;
+  text-align: center;
+  text-shadow: 1px 1px #182146;
+  white-space: nowrap;
+}
+
+.bottom-bar {
+  bottom: 35px;
+}
+
+.build-square {
+  width: 6px;
+  height: 6px;
+  background: #f1bc76;
+  box-shadow: none;
+}
+
+.build-divider {
+  color: #65749e;
+}
+
+.coin-prompt {
+  color: #c2c9df;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+
+.coin-star {
+  color: #f4c978;
+}
+
+.copyright {
+  margin: 0;
+  color: #7683aa;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes character-idle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes title-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes note-blink {
+  0%,
+  48% {
+    opacity: 1;
+  }
+
+  49%,
+  100% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes nebula-drift {
+  from {
+    transform: translateX(-1.5%) scale(1);
+  }
+
+  to {
+    transform: translateX(1.5%) scale(1.04);
+  }
+}
+
+@keyframes planet-float {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(9px);
+  }
+}
+
+@media (max-height: 760px) and (min-width: 701px) {
+  .title-scene {
+    top: 11%;
+    transform: scale(0.86);
+    transform-origin: top center;
+  }
+
+  .character-stage {
+    bottom: 8%;
+    height: 30%;
+  }
+
+  .character-sprite {
+    width: clamp(74px, 9.5vw, 112px);
+  }
+
+  .bottom-bar {
+    bottom: 28px;
+  }
+}
+
+@media (max-width: 700px) {
+  .game-shell {
+    min-height: 760px;
+  }
+
+  .game-shell::after {
+    inset: 10px;
+  }
+
+  .screen-frame {
+    inset: 17px;
+  }
+
+  .top-bar,
+  .bottom-bar {
+    right: 8%;
+    left: 8%;
+    font-size: 8px;
+    letter-spacing: 0.11em;
+  }
+
+  .top-bar {
+    top: 27px;
+  }
+
+  .mini-mark,
+  .signal,
+  .build-label {
+    gap: 6px;
+  }
+
+  .mini-mark-icon {
+    font-size: 12px;
+  }
+
+  .planet {
+    top: 10%;
+    right: -11%;
+    width: 150px;
+    opacity: 0.42;
+  }
+
+  .distant-moon {
+    top: 31%;
+    left: 8%;
+    transform: scale(0.72);
+  }
+
+  .title-scene {
+    top: 16%;
+    padding: 0 12px;
+  }
+
+  .eyebrow {
+    gap: 8px;
+    font-size: 8px;
+    letter-spacing: 0.2em;
+  }
+
+  .eyebrow-line {
+    width: 17px;
+  }
+
+  .title-universe {
+    font-size: clamp(48px, 12.3vw, 83px);
+  }
+
+  .title-earth {
+    font-size: clamp(60px, 15.6vw, 104px);
+  }
+
+  .title-versus {
+    gap: 12px;
+  }
+
+  .subtitle-wrap {
+    gap: 9px;
+    margin-top: 17px;
+  }
+
+  .subtitle {
+    letter-spacing: 0.22em;
+  }
+
+  .intro-copy {
+    margin: 13px 0 17px;
+    font-size: 11px;
+  }
+
+  .start-button {
+    min-width: 174px;
+    min-height: 44px;
+  }
+
+  .start-note {
+    margin-top: 14px;
+  }
+
+  .character-stage {
+    bottom: 9%;
+    height: 20%;
+  }
+
+  .character-row {
+    width: 95%;
+  }
+
+  .character,
+  .character:nth-child(2),
+  .character:nth-child(3) {
+    width: 25%;
+  }
+
+  .character-sprite {
+    width: clamp(68px, 18vw, 108px);
+  }
+
+  .character-label {
+    font-size: 6px;
+    letter-spacing: 0.02em;
+  }
+
+  .stage-horizon {
+    right: 3%;
+    left: 3%;
+  }
+
+  .bottom-bar {
+    bottom: 25px;
+  }
+
+  .coin-prompt {
+    font-size: 7px;
+    letter-spacing: 0.08em;
+  }
+
+  .copyright {
+    display: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .top-bar,
+  .bottom-bar {
+    right: 7%;
+    left: 7%;
+    font-size: 7px;
+  }
+
+  .signal {
+    gap: 5px;
+  }
+
+  .title-universe {
+    font-size: 12vw;
+  }
+
+  .title-earth {
+    font-size: 15.4vw;
+  }
+
+  .character-sprite {
+    width: 19vw;
+  }
+
+  .character-label {
+    font-size: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
