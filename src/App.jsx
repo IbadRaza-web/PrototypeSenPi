@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import CourtroomScene from './components/CourtroomScene.jsx'
 import PixelCharacter from './components/PixelCharacter.jsx'
 import './App.css'
 
@@ -19,6 +20,10 @@ const stars = Array.from({ length: 48 }, (_, index) => ({
 
 function App() {
   const [started, setStarted] = useState(false)
+
+  if (started) {
+    return <CourtroomScene onMainMenu={() => setStarted(false)} />
+  }
 
   return (
     <main className="game-shell relative isolate min-h-screen overflow-hidden">

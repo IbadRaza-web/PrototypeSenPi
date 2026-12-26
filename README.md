@@ -1,16 +1,43 @@
-# React + Vite
+# Universe vs Earth: The Cosmic Tribunal
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React and Vite pixel-art title-screen and courtroom-selection visual prototype.
+The Start button opens the representative-selection scene; all selection state
+is local to the browser.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm install
+npm run dev
+```
 
-## React Compiler
+For a production build:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```sh
+npm run build
+npm run preview
+```
 
-## Expanding the Oxlint configuration
+## Project layout
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- `src/App.jsx` keeps the title screen and connects its Start button to the
+  courtroom scene.
+- `src/components/CourtroomScene.jsx` contains the courtroom background, menu,
+  representative selection state, emergency notice, and Ava guide.
+- `src/components/RepresentativeCard.jsx` renders each selectable card and its
+  fictional placeholder stat bars.
+- `src/components/RepresentativeSprite.jsx` contains the editable original SVG
+  pixel-art placeholders for the five representatives and Ava.
+- `src/components/CourtroomScene.css` styles and animates the responsive
+  courtroom scene.
+- `src/App.css` styles the original title screen and its original placeholder
+  sprites.
+
+The five stat scores in `CourtroomScene.jsx` are fictional visual placeholders,
+not real-world assessments. Replace them with intended game attributes when
+ready. The original inline SVG character portraits in `RepresentativeSprite.jsx`
+are also temporary artwork and can be replaced with final original character
+assets later.
+
+The Login, Sign Up, and Options controls are visual only. There is no backend,
+authentication, database, or remote selection storage.
