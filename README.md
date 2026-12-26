@@ -18,6 +18,18 @@ npm run build
 npm run preview
 ```
 
+## GitHub Pages
+
+Pushing to the `courtroom-scene` branch runs the GitHub Actions workflow in
+`.github/workflows/deploy-pages.yml`. It builds the site with the repository
+subpath and publishes it to:
+
+<https://ibadraza-web.github.io/PrototypeSenPi/>
+
+The first deployment may need Pages enabled for the repository. In GitHub, open
+**Settings → Pages** and set **Build and deployment → Source** to **GitHub
+Actions** if GitHub asks you to choose a source.
+
 ## Project layout
 
 - `src/App.jsx` keeps the title screen and connects its Start button to the
